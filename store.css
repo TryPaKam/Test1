@@ -557,3 +557,16 @@ details > p { padding: 0 0 26px; max-width: 62ch; color: var(--muted); }
 .totop.show { opacity: 1; transform: none; }
 .totop:hover { background: var(--paper); color: var(--ink); }
 @media (max-width: 720px) { .find { flex: 1 1 140px; } .find input { width: 100%; } .sort { flex: 1 1 140px; } .sort select { width: 100%; } }
+
+/* Best seller animation */
+.card.is-best .card-stage { animation: best-glow 2.4s ease-in-out infinite; }
+.best-badge { position: relative; overflow: hidden; color: #15120a; border-color: #ffe29a; background: linear-gradient(110deg, #e0ad3c 35%, #fff4c9 50%, #e0ad3c 65%) 0 0 / 250% 100%; animation: best-shine 2.4s linear infinite; }
+@keyframes best-glow {
+  0%, 100% { border-color: rgba(230, 184, 76, .45); box-shadow: 0 0 0 0 rgba(230, 184, 76, 0); }
+  50% { border-color: #f0c65c; box-shadow: 0 0 26px 2px rgba(230, 184, 76, .5); }
+}
+@keyframes best-shine { from { background-position: 100% 0; } to { background-position: -66% 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .card.is-best .card-stage, .best-badge { animation: none; }
+  .card.is-best .card-stage { border-color: #f0c65c; }
+}

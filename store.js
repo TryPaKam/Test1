@@ -93,11 +93,11 @@ function renderToolbar() {
 /* 3. PRODUCT CARDS -------------------------------------------------------- */
 function cardHTML(p, i) {
   const n = stockLeft(p), sold = p.soldOut;
-  const badges = (p.best && !sold ? '<span class="badge">Best seller</span>' : '') + (!sold && n <= 5 ? `<span class="badge low">Only ${n} left</span>` : '');
+  const badges = (p.best && !sold ? '<span class="badge best-badge">★ Best seller</span>' : '') + (!sold && n <= 5 ? `<span class="badge low">Only ${n} left</span>` : '');
   const faces = p.cut
     ? `<img class="face face-front" src="${esc(front(p))}" alt="${esc(p.name)} ${kindOf(p).toLowerCase()}, front" loading="lazy" decoding="async" draggable="false"><img class="face face-back" src="${esc(back(p))}" alt="${esc(p.name)} ${kindOf(p).toLowerCase()}, back" loading="lazy" decoding="async" draggable="false">`
     : `<img class="face face-front" src="${esc(p.image)}" alt="${esc(p.name)} ${kindOf(p).toLowerCase()}, front and back" loading="lazy" decoding="async" draggable="false">`;
-  return `<article class="card${sold ? ' sold' : ''}${badges ? ' has-badge' : ''}" data-id="${esc(p.id)}" style="--i:${i % 4}">
+  return `<article class="card${sold ? ' sold' : ''}${badges ? ' has-badge' : ''}${p.best && !sold ? ' is-best' : ''}" data-id="${esc(p.id)}" style="--i:${i % 4}">
     <div class="card-stage${p.cut ? '' : ' raw'}">
       <div class="card-tilt"><div class="card-flip">${faces}</div></div>
       <div class="card-shine"></div>
