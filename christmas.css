@@ -1,0 +1,6 @@
+/* Christmas extras. After the holidays, remove christmas.css and christmas.js from index.html. */
+.xmas-snow { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 9999; }
+.xmas-lights { position: fixed; top: env(safe-area-inset-top, 0px); left: 0; right: 0; display: flex; justify-content: space-around; pointer-events: none; z-index: 9999; border-top: 1px solid rgba(120, 140, 110, .5); }
+.xmas-lights i { width: 5px; height: 8px; margin-top: 1px; border-radius: 50%; background: var(--c); box-shadow: 0 0 8px 1px var(--c); animation: xmas-twinkle 2.6s ease-in-out infinite; animation-delay: var(--d); }
+@keyframes xmas-twinkle { 50% { opacity: .35; } }
+@media (prefers-reduced-motion: reduce) { .xmas-lights i { animation: none; } .xmas-snow { display: none; } }
