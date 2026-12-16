@@ -227,7 +227,7 @@ const dlg = $('#productDialog');
 function openProduct(id) {
   const p = byId[id]; if (!p) return;
   const hasBack = !!p.cut, sold = p.soldOut;
-  let size = (prefSize && maxFor(p, prefSize)) ? prefSize : (maxFor(p, 'L') ? 'L' : SIZES.find(z => maxFor(p, z)) || '');
+  let size = (prefSize && maxFor(p, prefSize)) ? prefSize : (prefSize === '3XL' && maxFor(p, 'XXL')) ? 'XXL' : (maxFor(p, 'L') ? 'L' : SIZES.find(z => maxFor(p, z)) || '');
   let qty = 1, angle = 0, selectedColor = p.defaultColor || p.color, allowDrag = hasBack;
   const colorOptions = p.variants && p.variants.length ? `<div><div class="opt-label"><span>Colour <b id="colorName" style="font-weight:500;color:var(--paper)">${esc(cap(selectedColor))}</b></span></div>
     <div class="color-options" role="group" aria-label="Colour">${p.variants.map(v => `<button type="button" data-color="${esc(v.color)}" aria-label="${esc(cap(v.color))}" title="${esc(cap(v.color))}" aria-pressed="${v.color === selectedColor}" style="--sw:${SWATCH[v.color] || '#888'}"></button>`).join('')}</div></div>` : '';
@@ -407,9 +407,10 @@ $('#fitForm').addEventListener('submit', e => {
   const kg = unit === 'imperial' ? +$('#fitWeight').value / 2.205 : +$('#fitWeight').value;
   const build = $('#fitBuild').value;
   const score = (kg - 70) / 9 + (cm - 175) / 9 + (+$('#chest').value - 50) / 28 + (+$('#shoulders').value - 50) / 36 + (+$('#waist').value - 50) / 34 + ({ lean: -.6, athletic: .5, broad: 1 }[build] || 0);
-  const size = SIZES[clamp(Math.round(.6 + score * .6), 0, 4)];
+  // our pieces run small: suggest one size up
+  const size = SIZES[clamp(Math.round(.6 + score * .6), 0, 4) + 1];
   const note = { lean: 'Lean build', athletic: 'Athletic build', broad: 'Broad build', balanced: 'Balanced build' }[build];
-  $('#fitResult').innerHTML = `<small>Suggested size</small><strong>${size}</strong><span>${note}. Our pieces have a relaxed fit.</span><button class="btn btn-light go" type="button" data-use="${size}"><span>Use size ${size}</span><i>→</i></button>`;
+  $('#fitResult').innerHTML = `<small>Suggested size</small><strong>${size}</strong><span>${note}. Includes one size up for our fit.${size === '3XL' ? ' 3XL is in hoodies only; T-shirts go up to XXL.' : ''}</span><button class="btn btn-light go" type="button" data-use="${size}"><span>Use size ${size}</span><i>→</i></button>`;
 });
 $('#fitResult').addEventListener('click', e => {
   const b = e.target.closest('[data-use]'); if (!b) return;
