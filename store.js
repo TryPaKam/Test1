@@ -17,7 +17,7 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': 
 const fmt = n => '$' + Number(n).toFixed(2);
 const cap = s => (s || '').charAt(0).toUpperCase() + (s || '').slice(1);
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
-const SIZES = ['S', 'M', 'L', 'XL', 'XXL'];
+const SIZES = ['S', 'M', 'L', 'XL', 'XXL', '3XL'];
 const SWATCH = { black: '#151515', white: '#f4f3ee', pink: '#f1a9c4', cream: '#e6d9bd', sand: '#d8c4a2', beige: '#d8c4a2', grey: '#8d8d8d', gray: '#8d8d8d', navy: '#1f2a44', green: '#3c5a43', red: '#a02828', blue: '#3d5fa0' };
 
 async function api(path, body) {
@@ -249,7 +249,7 @@ function openProduct(id) {
         ${sold ? '<p class="pd-desc"><b>Out of stock.</b> Check back soon.</p>' : `
         ${colorOptions}
         <div><div class="opt-label"><span>Size <b id="sizeName" style="font-weight:500;color:var(--paper)">${size}</b></span><button type="button" id="pdGuide">Size guide</button></div>
-          <div class="sizes" role="group" aria-label="Size">${SIZES.map(z => `<button type="button" data-size="${z}" aria-pressed="${z === size}" ${p.stock[z] ? '' : 'disabled'}>${z}</button>`).join('')}</div></div>
+          <div class="sizes" role="group" aria-label="Size">${SIZES.filter(z => z in p.stock).map(z => `<button type="button" data-size="${z}" aria-pressed="${z === size}" ${p.stock[z] ? '' : 'disabled'}>${z}</button>`).join('')}</div></div>
         <p class="pd-low" id="pdLow" aria-live="polite"></p>
         <label class="field"><span class="label">Your name</span><input id="pdCustomerName" type="text" required maxlength="80" autocomplete="name" placeholder="Full name"></label>
         <div class="pd-buy">
